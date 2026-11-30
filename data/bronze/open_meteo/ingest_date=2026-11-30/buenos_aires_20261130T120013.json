@@ -1,0 +1,42 @@
+{
+  "_metadata": {
+    "source": "open-meteo",
+    "endpoint": "https://api.open-meteo.com/v1/forecast",
+    "request_params": {
+      "latitude": -34.61,
+      "longitude": -58.38,
+      "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m",
+      "timezone": "UTC"
+    },
+    "city": "buenos_aires",
+    "ingested_at": "2026-11-30T12:00:13.236420+00:00",
+    "http_status": 200
+  },
+  "payload": {
+    "latitude": -34.622143,
+    "longitude": -58.40909,
+    "generationtime_ms": 0.0787973403930664,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 37.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "°C",
+      "relative_humidity_2m": "%",
+      "apparent_temperature": "°C",
+      "precipitation": "mm",
+      "wind_speed_10m": "km/h"
+    },
+    "current": {
+      "time": "2026-11-30T12:00",
+      "interval": 900,
+      "temperature_2m": 26.2,
+      "relative_humidity_2m": 63,
+      "apparent_temperature": 28.5,
+      "precipitation": 0.0,
+      "wind_speed_10m": 9.6
+    }
+  }
+}
