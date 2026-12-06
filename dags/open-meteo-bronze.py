@@ -71,7 +71,7 @@ BRONZE_ROOT = Path(os.environ.get("BRONZE_PATH", f"{AIRFLOW_HOME}/data/bronze"))
 def bronze_open_meteo():
 
     @task
-    def extract_and_land() -> list[str]:
+    def extract_data_from_api() -> list[str]:
         """Llama a la API por cada ciudad y guarda el JSON crudo en Bronze."""
         ingested_at = datetime.now(timezone.utc)
         saved_files = []
@@ -107,7 +107,7 @@ def bronze_open_meteo():
 
         return saved_files
 
-    extract_and_land()
+    extract_data_from_api()
 
 
 bronze_open_meteo()
