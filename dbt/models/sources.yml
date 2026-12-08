@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: open_meteo                       # nombre lógico de la fuente
+    schema: "2026_ranfis_romero_schema"    # Mi Redshift
+    tables:
+      - name: raw_open_meteo
+        description: "Bronze: respuestas crudas de Open-Meteo cargadas por Airflow"

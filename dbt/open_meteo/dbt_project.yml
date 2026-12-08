@@ -7,3 +7,14 @@ test-paths: ["tests"]
 macro-paths: ["macros"]
 target-path: "target"
 clean-targets: ["target", "dbt_packages"]
+
+# Evitar errores ya que el nombre de esquema empieza con numeros
+quoting:
+  database: true
+  schema: true
+  identifier: true
+
+models:
+  open_meteo:
+    silver:
+      +materialized: table     # cada "dbt run" recrea la tabla completa
