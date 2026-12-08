@@ -2,3 +2,6 @@ logs/
 .env
 *.tmp
 data/
+dbt/open_meteo/target/
+dbt/open_meteo/logs/
+dbt/open_meteo/.user.yml
