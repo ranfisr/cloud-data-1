@@ -144,7 +144,13 @@ def bronze_open_meteo():
                 if source_file in already_loaded:
                     continue
 
-                record = json.loads(path.read_text())
+                try:
+                    record = json.loads(path.read_text())
+                except json.JSONDecodeError as e:
+                    # Error con nombre y apellido: decimos QUÉ archivo está roto
+                    raise ValueError(f"Archivo JSON inválido: {path} -> {e}") from e
+
+              
                 meta = record["_metadata"]
 
                 # Redshift TIMESTAMP no guarda zona horaria: lo pasamos a UTC "plano"
