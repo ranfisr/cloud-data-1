@@ -5,3 +5,4 @@ data/
 dbt/open_meteo/target/
 dbt/open_meteo/logs/
 dbt/open_meteo/.user.yml
+dbt/open_meteo/dbt_packages/
