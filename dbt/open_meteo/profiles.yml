@@ -11,3 +11,4 @@ open_meteo:
       schema: "2026_ranfis_romero_schema"
       threads: 4
       sslmode: require
+      
