@@ -1,8 +1,13 @@
 version: 2
 
 sources:
-  - name: open_meteo                       # nombre lógico de la fuente
-    schema: "2026_ranfis_romero_schema"    # Mi Redshift
+  - name: open_meteo
+    schema: "2026_ranfis_romero_schema"
     tables:
       - name: raw_open_meteo
         description: "Bronze: respuestas crudas de Open-Meteo cargadas por Airflow"
+        config:
+          loaded_at_field: ingested_at          # columna que indica "cuándo llegó"
+          freshness:
+            warn_after: {count: 2, period: hour}
+            error_after: {count: 6, period: hour}
