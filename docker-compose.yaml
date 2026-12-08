@@ -122,7 +122,14 @@ services:
       <<: *airflow-common-depends-on
       airflow-init:
         condition: service_completed_successfully
-
+  dbt:
+    build: ./dbt
+    profiles: ["dbt"]                 # no arranca con "docker compose up"
+    volumes:
+      - ./dbt/open_meteo:/usr/app     # tus archivos, visibles dentro del contenedor
+    environment:
+      DBT_PROFILES_DIR: /usr/app
+      REDSHIFT_PASSWORD: ${REDSHIFT_PASSWORD}
 volumes:
   airflow-db:
   warehouse-db:
