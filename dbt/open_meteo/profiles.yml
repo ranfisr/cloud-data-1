@@ -1,0 +1,13 @@
+open_meteo:
+  target: dev
+  outputs:
+    dev:
+      type: redshift
+      host: redshift-pda-cluster.cnuimntownzt.us-east-2.redshift.amazonaws.com
+      port: 5439
+      dbname: pda
+      user: "2026_ranfis_romero"
+      password: "{{ env_var('REDSHIFT_PASSWORD') }}"   # se lee del entorno, no del archivo
+      schema: "2026_ranfis_romero_schema"
+      threads: 4
+      sslmode: require
