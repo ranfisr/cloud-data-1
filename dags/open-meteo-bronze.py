@@ -21,11 +21,11 @@ from pathlib import Path
 
 import requests
 
-# Compatibilidad: Airflow 3 usa airflow.sdk, Airflow 2 usa airflow.decorators
-try:
-    from airflow.sdk import dag, task
-except ImportError:
-    from airflow.decorators import dag, task
+from airflow.sdk import Asset, dag, task
+
+# Asset: representa "la tabla raw en Redshift". Cuando load_to_redshift termina
+# bien, Airflow registra que este Asset se actualizó, y eso dispara el DAG de dbt.
+RAW_OPEN_METEO_ASSET = Asset("redshift_raw_open_meteo")
 
 
 # ----------------------------------------------------------------------
@@ -114,7 +114,7 @@ def bronze_open_meteo():
 
         return saved_files
 
-    @task
+    @task(outlets=[RAW_OPEN_METEO_ASSET])
     def load_to_redshift() -> int:
         """
         Carga incremental e idempotente:
@@ -149,8 +149,6 @@ def bronze_open_meteo():
                 except json.JSONDecodeError as e:
                     # Error con nombre y apellido: decimos QUÉ archivo está roto
                     raise ValueError(f"Archivo JSON inválido: {path} -> {e}") from e
-
-              
                 meta = record["_metadata"]
 
                 # Redshift TIMESTAMP no guarda zona horaria: lo pasamos a UTC "plano"

@@ -3,7 +3,8 @@
 
 x-airflow-common:
   &airflow-common
-  image: ${AIRFLOW_IMAGE_NAME:-apache/airflow:3.4.0}
+  #image: ${AIRFLOW_IMAGE_NAME:-apache/airflow:3.4.0}
+  build: ./airflow  
   environment:
     &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -20,10 +21,13 @@ x-airflow-common:
     AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
     # Conexión al "warehouse" donde carga el pipeline (formato URI)
     AIRFLOW_CONN_WAREHOUSE: 'postgresql://etl:etl@warehouse:5432/ventas'
+    REDSHIFT_PASSWORD: ${REDSHIFT_PASSWORD}
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY}
   volumes: 
     - ./dags:/opt/airflow/dags
     - ./logs:/opt/airflow/logs
     - ./data:/opt/airflow/data
+    - ./dbt/open_meteo:/opt/airflow/dbt 
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     &airflow-common-depends-on
@@ -125,6 +129,7 @@ services:
   dbt:
     build: ./dbt
     profiles: ["dbt"]                 # no arranca con "docker compose up"
+    user: "${AIRFLOW_UID:-50000}:0"
     volumes:
       - ./dbt/open_meteo:/usr/app     # tus archivos, visibles dentro del contenedor
     environment:
@@ -133,3 +138,4 @@ services:
 volumes:
   airflow-db:
   warehouse-db:
+
