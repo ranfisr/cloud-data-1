@@ -17,6 +17,26 @@ models:
               config:
                 where: "is_current"
 
+  - name: dim_date
+    description: "Calendario generado: una fila por día"
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+      - name: full_date
+        data_tests: [unique, not_null]
+
+  - name: dim_hour
+    description: "Horas del día (0 a 23), en hora local"
+    columns:
+      - name: hour_key
+        data_tests:
+          - unique
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 23
+
   - name: fact_weather_measurements
     description: "Hechos: una fila por ciudad y medición"
     columns:
