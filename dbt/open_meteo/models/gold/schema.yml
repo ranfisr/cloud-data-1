@@ -16,3 +16,30 @@ models:
           - unique:
               config:
                 where: "is_current"
+
+  - name: fact_weather_measurements
+    description: "Hechos: una fila por ciudad y medición"
+    columns:
+      - name: measurement_id
+        data_tests: [unique, not_null]
+      - name: city_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_city')
+                field: city_key
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: hour_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_hour')
+                field: hour_key
