@@ -1,0 +1,68 @@
+# CI: tests de código que corren en cada push a main y en cada pull request a main.
+# No se conecta a Redshift ni necesita secretos: solo valida que el código "compile".
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ------------------------------------------------------------------
+  # Test 1: los DAGs de Airflow se importan sin errores
+  # ------------------------------------------------------------------
+  test-dags:
+    name: Airflow - integridad de DAGs
+    runs-on: ubuntu-latest
+    env:
+      AIRFLOW_VERSION: "3.4.0"         # misma versión que airflow/Dockerfile
+      PYTHON_VERSION: "3.13"           # misma versión que usa esa imagen
+      AIRFLOW_HOME: ${{ github.workspace }}/.airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Instalar Airflow (con el archivo de constraints oficial)
+        run: |
+          pip install "apache-airflow==${AIRFLOW_VERSION}" apache-airflow-providers-standard pytest \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+
+      - name: Correr tests de DAGs
+        run: pytest tests -v
+
+  # ------------------------------------------------------------------
+  # Test 2: el proyecto dbt es válido (sintaxis, refs, sources, tests)
+  # ------------------------------------------------------------------
+  test-dbt:
+    name: dbt - parse del proyecto
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dbt/open_meteo
+    env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt/open_meteo
+      REDSHIFT_PASSWORD: "no-se-usa"   # dbt parse no se conecta, pero profiles.yml la pide
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "False"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dbt (mismas versiones que dbt/Dockerfile)
+        run: pip install "dbt-core==1.12.8" "dbt-redshift==1.11.2"
+
+      - name: Instalar paquetes de dbt
+        run: dbt deps
+
+      - name: Validar el proyecto
+        run: dbt parse
