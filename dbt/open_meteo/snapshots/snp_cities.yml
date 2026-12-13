@@ -1,0 +1,8 @@
+snapshots:
+  - name: snp_cities
+    relation: ref('cities')              # el seed
+    description: "Historial (SCD tipo 2) del catálogo de ciudades"
+    config:
+      unique_key: city                   
+      strategy: check                    # detectar cambios comparando columnas
+      check_cols: [city_name, province, region, heat_alert_threshold_c]   

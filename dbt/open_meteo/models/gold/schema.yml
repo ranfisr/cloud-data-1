@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: dim_city
+    description: "Dimensión ciudad, SCD tipo 2: una fila por versión"
+    columns:
+      - name: city_key
+        data_tests:
+          - unique
+          - not_null
+      - name: city
+        description: "Clave natural (la que usa la API)"
+        data_tests:
+          - not_null
+          # UNA sola versión vigente por ciudad
+          - unique:
+              config:
+                where: "is_current"

@@ -1,0 +1,5 @@
+city,city_name,province,region,heat_alert_threshold_c
+buenos_aires,Buenos Aires,Ciudad Autónoma de Buenos Aires,AMBA,32.0
+cordoba,Córdoba,Córdoba,Centro,33.0
+rosario,Rosario,Santa Fe,Centro,33.0
+mendoza,Mendoza,Mendoza,Cuyo,34.0

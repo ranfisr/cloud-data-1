@@ -1,0 +1,8 @@
+version: 2
+
+seeds:
+  - name: cities
+    description: "Catálogo de ciudades " 
+    config:
+      column_types:
+        heat_alert_threshold_c: decimal(4,1)
