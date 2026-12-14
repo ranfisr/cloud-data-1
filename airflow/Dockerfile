@@ -10,6 +10,13 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends git \
     && rm -rf /var/lib/apt/lists/*
 
+# pyarrow (para escribir/leer Parquet en Bronze), en el entorno de Airflow.
+# Se instala junto con "apache-airflow==<versión actual>" y el archivo de
+# constraints oficial: así pip no puede cambiar ninguna librería de Airflow.
+# AIRFLOW_VERSION y PYTHON_MAJOR_MINOR_VERSION ya vienen definidas en la imagen oficial.
+RUN pip install --no-cache-dir "apache-airflow==${AIRFLOW_VERSION}" pyarrow \
+    --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_MAJOR_MINOR_VERSION}.txt"
+
 # dbt en un entorno virtual SEPARADO de Airflow:
 # así las dependencias de dbt no chocan con las de Airflow.
 USER airflow
