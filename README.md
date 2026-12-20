@@ -69,12 +69,11 @@ flowchart LR
 ```
 Cloud-Data-1/
 ├── .github/workflows/ci.yml        # CI: integridad de DAGs + dbt parse
-├── airflow/Dockerfile              # Imagen de Airflow + pyarrow + dbt (en venv propio)
+├── airflow/Dockerfile              # ÚNICA imagen: Airflow + pyarrow + dbt (en venv propio)
 ├── dags/
 │   ├── open-meteo-bronze.py        # DAG bronze_open_meteo (extracción + carga)
 │   └── dbt_open_meteo.py           # DAG dbt_open_meteo (Silver + Gold)
 ├── dbt/
-│   ├── Dockerfile                  # Contenedor dbt para desarrollo local
 │   └── open_meteo/                 # Proyecto dbt
 │       ├── dbt_project.yml
 │       ├── profiles.yml            # Sin secretos: la contraseña sale de REDSHIFT_PASSWORD
@@ -282,6 +281,7 @@ y abrir <http://localhost:8081>. Se usa el 8081 porque el 8080 lo ocupa Airflow.
 
 | Decisión | Motivo |
 |---|---|
+| **Una sola imagen** para Airflow y para el servicio `dbt` de desarrollo | Las versiones de dbt y Python se definen en un solo lugar: lo que se prueba a mano es exactamente lo que ejecuta Airflow |
 | Bronze guarda la respuesta **sin modificar** (`SUPER` en Redshift, texto en Parquet) | Se puede reprocesar Silver desde cero si cambia la lógica |
 | **Un Parquet por corrida**, con nombre derivado del `run_id` | Los reintentos sobrescriben en vez de duplicar (extracción idempotente) |
 | Escritura **atómica** (archivo temporal + `os.replace`) | Una falla nunca deja archivos incompletos o corruptos |

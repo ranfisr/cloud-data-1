@@ -27,7 +27,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          #cache: pip #Se elimina por error al buscar requierements.txt en el directorio raíz del proyecto
 
       - name: Instalar Airflow (con el archivo de constraints oficial)
         run: |
@@ -55,10 +54,9 @@ jobs:
 
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
-          #cache: pip #
+          python-version: "3.13"           # mismo Python que la imagen de Airflow
 
-      - name: Instalar dbt (mismas versiones que dbt/Dockerfile)
+      - name: Instalar dbt (mismas versiones que airflow/Dockerfile)
         run: pip install "dbt-core==1.12.8" "dbt-redshift==1.11.2"
 
       - name: Instalar paquetes de dbt

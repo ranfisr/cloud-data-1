@@ -36,7 +36,7 @@ def test_dags_cargan_sin_errores_y_tienen_sus_tareas(dagbag):
     # 1. Ningún archivo de dags/ debe fallar al importarse
     assert dagbag.import_errors == {}, f"Errores al importar DAGs: {dagbag.import_errors}"
 
-    # 2. Cada DAG esperado existe y tiene exactamente las tareas esperadas
+    # 2. Se verifica quecada DAG esperado existe y tiene exactamente las tareas esperadas
     for dag_id, expected_tasks in EXPECTED_DAGS.items():
         dag = dagbag.dags.get(dag_id)  # .dags: lo parseado, sin consultar la base de Airflow
         assert dag is not None, f"No se encontró el DAG '{dag_id}'"
